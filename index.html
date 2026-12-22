@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#076653">
-  <link rel="manifest" href="./manifest.json">
+  <meta property="og:title" content="Jurnal Individual - SKH Melati Ceria">
+  <meta property="og:description" content="Aplikasi Jurnal Individual SKH Melati Ceria Palangka Raya">
+  <meta property="og:image" content="https://andrijunirio25.github.io/jurnal-individual/icon-192.png">
+  <link rel="manifest" href="manifest.json?v=3">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <title>Jurnal Individual - SKH Melati Ceria</title>
@@ -491,9 +494,14 @@
     }
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js');
-      });
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        regs.forEach(function(r) { r.unregister(); });
+      }).catch(function() {});
+    }
+    if ('caches' in window) {
+      caches.keys().then(function(keys) {
+        keys.forEach(function(k) { caches.delete(k); });
+      }).catch(function() {});
     }
 
     var JI_GURU_PALETTE = [

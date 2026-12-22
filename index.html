@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#076653">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Jurnal Individual - SKH Melati Ceria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: linear-gradient(135deg, #FFFDEE 0%, #E2FBCE 45%, #e6f4f0 100%); min-height: 100vh; color: #06231D; }
+    .ji-gradient-4 { background: linear-gradient(135deg, #076653 0%, #0C342C 55%, #06231D 100%); }
+    .ji-glass { background: rgba(255, 253, 238, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(7, 102, 83, 0.16); }
+    .ji-card-hover { transition: all 0.2s ease; }
+    .ji-card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 26px -8px rgba(7, 102, 83, 0.25); border-color: rgba(7, 102, 83, 0.45); }
+    .ji-btn-primary { background: linear-gradient(135deg, #076653 0%, #0C342C 100%); color: #FFFDEE; }
+    .ji-btn-primary:hover { opacity: 0.93; }
+    .ji-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ji-btn-accent { background: #E3EF26; color: #06231D; }
+    .ji-btn-accent:hover { background: #d5e21e; }
+    .ji-btn-status.active-H { background: #076653; color: #FFFDEE; border-color: #0C342C; }
+    .ji-btn-status.active-TH { background: #dc2626; color: #fff; border-color: #b91c1c; }
+    .ji-btn-status.active-S { background: #d97706; color: #fff; border-color: #b45309; }
+    .ji-btn-status.active-I { background: #0284c7; color: #fff; border-color: #0369a1; }
+    #ji-print-area { display: none; }
+    @page { size: A4 landscape; margin: 8mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      #ji-app-wrapper, .ji-modal, #ji-toast { display: none !important; }
+      #ji-print-area { display: block !important; width: 100%; color: #000; font-family: Arial, sans-serif; }
+      .ji-print-page-break { page-break-before: always; break-before: page; }
+      .ji-print-summary-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+      .ji-print-summary-table th, .ji-print-summary-table td { border: 1px solid #0C342C; padding: 6px 8px; text-align: center; }
+      .ji-print-summary-table th { background-color: #E2FBCE !important; color: #06231D; font-weight: 700; }
+      .ji-print-summary-table td.text-left-cell { text-align: left; }
+      .ji-print-summary-table thead, .ji-print-table thead { display: table-header-group; }
+      .ji-print-summary-table tr, .ji-print-table tr { page-break-inside: avoid; break-inside: avoid; }
+      .ji-print-table { width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 8px; table-layout: auto; }
+      .ji-print-table th, .ji-print-table td { border: 1px solid #0C342C; padding: 2.5px 1.5px; text-align: center; }
+      .ji-print-table th { background-color: #E2FBCE !important; color: #06231D; font-weight: 700; }
+      .ji-print-table td.text-left-cell { text-align: left; padding-left: 4px; padding-right: 4px; white-space: normal; word-break: break-word; }
+      .ji-print-table th.col-day, .ji-print-table td.col-day { width: 17px; min-width: 15px; }
+      .ji-print-group-start td { border-top: 2px solid #0C342C !important; }
+      .ji-print-sign { page-break-inside: avoid; break-inside: avoid; }
+      .ji-cell-h { background-color: #bbf7d0 !important; color: #065f46 !important; font-weight: 700; }
+      .ji-cell-th { background-color: #fecaca !important; color: #991b1b !important; font-weight: 700; }
+      .ji-cell-s { background-color: #fde68a !important; color: #92400e !important; font-weight: 700; }
+      .ji-cell-i { background-color: #bfdbfe !important; color: #1e40af !important; font-weight: 700; }
+    }
+  </style>
+</head>
+<body class="p-4 md:p-6">
+  <div id="ji-app-wrapper" class="max-w-6xl mx-auto space-y-6">
+    <header class="ji-gradient-4 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b-4 border-[#E3EF26]">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-2">
+          <span>SKH MELATI CERIA PALANGKA RAYA</span>
+          <span>•</span>
+          <span id="ji-bulan-badge" class="text-[#E3EF26]">Memuat...</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-[#FFFDEE]">Jurnal Individual</h1>
+        <p class="text-[#E2FBCE] text-sm mt-1 flex flex-wrap items-center gap-2">
+          <span>Status: <strong id="ji-user-display" class="text-[#E3EF26]">Belum Login</strong></span>
+          <span id="ji-user-role-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#E3EF26] text-[#06231D]"></span>
+          <span id="ji-deadline-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">Batas: 16.00 WIB</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="ji_refreshCurrent()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs md:text-sm font-semibold transition">↻ Muat Ulang</button>
+        <button id="ji-btn-login-header" onclick="ji_openLoginModal('')" class="px-4 py-2 rounded-xl ji-btn-accent text-xs md:text-sm font-bold shadow transition">🔐 Login Admin</button>
+        <button id="ji-btn-change-pw" onclick="ji_openChangePwModal()" class="hidden px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs md:text-sm font-semibold transition">🔑 Ubah Password</button>
+        <button id="ji-btn-manage-akun" onclick="ji_openManageAkunModal()" class="hidden px-4 py-2 rounded-xl ji-btn-accent text-xs md:text-sm font-bold shadow transition">👥 Kelola Akun</button>
+        <button id="ji-btn-tambah-guru" onclick="ji_openTambahGuruModal()" class="hidden px-4 py-2 rounded-xl ji-btn-accent text-xs md:text-sm font-bold shadow transition">+ Tambah Guru</button>
+        <button id="ji-btn-cetak-all" onclick="ji_printAllRekap()" class="hidden px-4 py-2 rounded-xl bg-[#076653] hover:bg-[#098068] border border-[#E2FBCE]/30 text-white text-xs md:text-sm font-bold shadow transition">🖨️ Cetak Rekap A4</button>
+        <button id="ji-btn-reset" onclick="ji_openResetModal()" class="hidden px-4 py-2 rounded-xl bg-white text-[#0C342C] hover:bg-[#FFFDEE] text-xs md:text-sm font-bold shadow transition">📦 Arsip &amp; Reset</button>
+        <button id="ji-btn-logout" onclick="ji_logout()" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs md:text-sm font-bold shadow transition">Keluar</button>
+      </div>
+    </header>
+
+    <div id="ji-deadline-banner" class="hidden rounded-2xl p-4 bg-rose-100 border-2 border-rose-300 text-rose-800 text-sm font-bold">
+      🔒 Batas waktu pengisian absensi harian guru (pukul 16.00 WIB) telah berakhir atau tanggal lampau dipilih. Hanya Admin yang dapat mengubah absensi (Edit/Tambah Data Siswa tetap aktif).
+    </div>
+
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="ji-glass rounded-2xl p-4 shadow-sm border-l-4 border-[#076653]">
+        <p class="text-xs font-semibold text-[#0C342C]/70 uppercase">Total Guru</p>
+        <p id="stat-guru" class="text-2xl font-extrabold text-[#0C342C] mt-1">0</p>
+      </div>
+      <div class="ji-glass rounded-2xl p-4 shadow-sm border-l-4 border-[#E3EF26]">
+        <p class="text-xs font-semibold text-[#0C342C]/70 uppercase">Total Siswa</p>
+        <p id="stat-siswa" class="text-2xl font-extrabold text-[#076653] mt-1">0</p>
+      </div>
+      <div class="ji-glass rounded-2xl p-4 shadow-sm border-l-4 border-emerald-600">
+        <p class="text-xs font-semibold text-[#0C342C]/70 uppercase">Akumulasi Hadir (H)</p>
+        <p id="stat-h" class="text-3xl font-extrabold text-[#076653] mt-1">0</p>
+      </div>
+      <div class="ji-glass rounded-2xl p-4 shadow-sm border-l-4 border-rose-500">
+        <p class="text-xs font-semibold text-[#0C342C]/70 uppercase">Tidak Hadir (TH/S/I)</p>
+        <p id="stat-th" class="text-3xl font-extrabold text-rose-600 mt-1">0</p>
+      </div>
+    </section>
+
+    <div id="ji-error-box" class="hidden ji-glass rounded-3xl p-6 text-center border-2 border-rose-400 space-y-2">
+      <h2 class="text-base font-extrabold text-rose-700">Terjadi Kendala Koneksi Data</h2>
+      <p id="ji-error-text" class="text-sm text-[#0C342C]"></p>
+    </div>
+
+    <div id="ji-loading" class="ji-glass rounded-2xl p-10 text-center">
+      <div class="inline-block w-8 h-8 border-4 border-[#076653] border-t-[#E3EF26] rounded-full animate-spin"></div>
+      <p class="text-[#0C342C] font-medium mt-3">Memuat data...</p>
+    </div>
+
+    <!-- BERANDA DAFTAR GURU -->
+    <section id="ji-view-teachers" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#0C342C]">Pilih Nama Guru untuk Masuk</h2>
+          <p class="text-xs text-[#0C342C]/70">Klik kartu nama Anda lalu masukkan password khusus dari Admin.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-[#FFFDEE] px-3.5 py-2 rounded-xl shadow-sm border border-[#076653]/30 w-fit">
+          <label for="ji-home-tgl-select" class="text-xs font-bold text-[#0C342C] uppercase">Tanggal:</label>
+          <select id="ji-home-tgl-select" onchange="ji_onHomeDateChange()" class="text-sm font-bold text-[#076653] outline-none bg-transparent"></select>
+        </div>
+      </div>
+
+      <div id="ji-absent-alert-panel" class="hidden rounded-2xl p-4 bg-amber-50 border-2 border-amber-300 space-y-2">
+        <p class="text-xs font-extrabold uppercase text-amber-900">⚠️ Daftar Guru Tidak Hadir / Setengah Hari pada Tanggal Ini</p>
+        <div id="ji-absent-alert-list" class="flex flex-wrap gap-2"></div>
+        <p class="text-[11px] text-amber-800">Untuk mengambil siswa back-up, login ke kartu <strong>guru lain yang Hadir</strong> lalu klik <strong>+ Ambil Back-up Siswa</strong>.</p>
+      </div>
+
+      <div id="ji-teacher-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- DETAIL GURU (TERAUTENTIKASI) -->
+    <section id="ji-view-detail" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <button onclick="ji_backToTeachers()" class="inline-flex items-center gap-2 text-sm font-bold text-[#076653] hover:text-[#06231D]">← Kembali ke Daftar Guru</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="ji-btn-add-siswa" onclick="ji_openTambahSiswaModal()" class="px-3.5 py-2 rounded-xl ji-btn-accent text-xs font-bold shadow transition">+ Tambah Siswa</button>
+          <button onclick="ji_printGuruRekap()" class="px-3.5 py-2 rounded-xl ji-btn-primary text-xs font-bold shadow transition">🖨️ Cetak Rekap Guru</button>
+          <div class="flex items-center gap-2 bg-[#FFFDEE] px-3.5 py-2 rounded-xl shadow-sm border border-[#076653]/30">
+            <label for="ji-select-tgl" class="text-xs font-bold text-[#0C342C] uppercase">Tanggal:</label>
+            <select id="ji-select-tgl" onchange="ji_onDetailDateChange()" class="text-sm font-bold text-[#076653] outline-none bg-transparent"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="ji-guru-status-bar" class="ji-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-l-4 border-[#076653]">
+        <div>
+          <p class="text-xs font-bold uppercase text-[#0C342C]/70">Status Kehadiran Guru (Tanggal <span id="status-bar-tgl">-</span>)</p>
+          <p id="status-bar-text" class="text-sm font-extrabold text-[#076653]">Hadir Penuh</p>
+        </div>
+        <div id="status-bar-actions" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="ji-guru-absent-lock-banner" class="hidden rounded-2xl p-3.5 bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold"></div>
+
+      <div class="ji-glass rounded-3xl p-6 shadow-md space-y-5">
+        <div id="detail-guru-header" class="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl p-4 border border-[#076653]/15">
+          <div>
+            <h2 id="detail-guru-nama" class="text-xl font-extrabold text-[#06231D]">-</h2>
+            <p id="detail-guru-sub" class="text-sm text-[#0C342C]/80 mt-0.5">-</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-4 py-2 rounded-xl bg-[#E2FBCE] text-[#076653] text-sm font-extrabold border border-[#076653]/25">Hadir (H): <span id="detail-total-h">0</span></span>
+            <span class="px-4 py-2 rounded-xl bg-rose-100 text-rose-700 text-sm font-extrabold border border-rose-200">TH / S / I: <span id="detail-total-th">0</span></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase text-[#0C342C]/70 mb-2">Siswa Bimbingan Tetap</h3>
+          <div class="overflow-x-auto rounded-xl border border-[#076653]/15">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-xs uppercase text-[#0C342C] bg-white/70 border-b border-[#076653]/20">
+                  <th class="py-3 px-2.5">Kode</th>
+                  <th class="py-3 px-2.5">Nama Siswa</th>
+                  <th class="py-3 px-2.5">Kelas</th>
+                  <th class="py-3 px-2.5 text-center">Status Tanggal Ini</th>
+                  <th class="py-3 px-2.5 text-center">Rekap (H / TH)</th>
+                  <th class="py-3 px-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ji-student-rows" class="divide-y divide-[#076653]/10 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="ji-my-backup-section" class="hidden pt-3 border-t border-[#076653]/15 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-[#076653]">Siswa Back-up yang Anda Pegang Hari Ini (Terkunci &amp; Masuk ke Rekap Anda)</h3>
+          <div id="ji-my-backup-list" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="ji-btn-mark-all" onclick="ji_markAllHadir()" class="px-4 py-2.5 rounded-xl bg-[#E2FBCE] hover:bg-[#d3f2b6] text-[#06231D] text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">✓ Tandai Semua Aktif Hadir (H)</button>
+          <button id="ji-btn-save" onclick="ji_saveAttendance()" class="px-6 py-2.5 rounded-xl ji-btn-primary text-sm font-bold shadow-lg transition">Simpan Kehadiran</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[#0C342C]/70 pt-2 pb-4">© 2026 | SKH Melati Ceria Palangka Raya | Jurnal Individual</footer>
+  </div>
+
+  <div id="ji-toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl shadow-lg text-white text-sm font-semibold max-w-sm"></div>
+
+  <!-- MODAL LOGIN PASSWORD SAJA & AKTIVASI ADMIN PERTAMA -->
+  <div id="ji-modal-login" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <div>
+        <h3 id="lg-title" class="text-lg font-extrabold text-[#06231D]">Login</h3>
+        <p id="lg-subtitle" class="text-xs text-[#0C342C]/80 mt-0.5">Masukkan password Anda.</p>
+      </div>
+      <div id="lg-setup-notice" class="hidden rounded-xl bg-amber-100 border border-amber-300 p-3 text-xs text-amber-900">
+        <strong>Aktivasi Admin Pertama:</strong> Buat password Admin (minimal 4 karakter). Setelah aktif, klik <strong>Kelola Akun</strong> untuk membuat password yang berbeda bagi tiap guru.
+      </div>
+      <input id="lg-target-guru" type="hidden">
+      <input id="lg-mode" type="hidden" value="LOGIN">
+      <div class="space-y-3 text-sm">
+        <div>
+          <label id="lg-pw-label" class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Password</label>
+          <div class="flex gap-2">
+            <input id="lg-password" type="password" placeholder="Masukkan password" autocomplete="current-password" class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+            <button id="lg-btn-toggle-pw" type="button" onclick="ji_togglePwVisibility('lg-password', this)" class="px-3 rounded-xl bg-white border border-[#076653]/30 text-sm hover:bg-slate-50" title="Lihat/Sembunyikan">👁️</button>
+          </div>
+        </div>
+        <div id="lg-confirm-wrap" class="hidden">
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Ulangi Password Admin</label>
+          <input id="lg-password-confirm" type="password" placeholder="Ketik ulang password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+        <p id="lg-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-login')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button id="lg-btn-submit" onclick="ji_submitLoginModal()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow disabled:opacity-45 disabled:cursor-not-allowed">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SETENGAH HARI / IZIN SEBAGIAN -->
+  <div id="ji-modal-halfday" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <div>
+        <h3 class="text-lg font-extrabold text-[#06231D]">Atur Izin Setengah Hari</h3>
+        <p class="text-xs text-[#0C342C]/80 mt-0.5">Guru: <strong id="hd-guru-label">-</strong> • Tanggal <strong id="hd-tgl-label">-</strong>. Centang <strong>hanya siswa sisa</strong> yang dilepas ke back-up guru lain.</p>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Alasan / Keterangan</label>
+        <input id="hd-ket" type="text" placeholder="Contoh: Tugas Luar, Rapat Dinas, Izin Sakit" class="w-full px-3.5 py-2 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653] text-sm">
+      </div>
+      <div id="hd-student-list" class="max-h-72 overflow-y-auto space-y-2 pr-1"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-halfday')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button id="hd-btn-save" onclick="ji_submitHalfDay()" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow">Simpan &amp; Lepas Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD SENDIRI -->
+  <div id="ji-modal-change-pw" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <h3 class="text-lg font-extrabold text-[#06231D]">Ubah Password Akun</h3>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Password Lama</label>
+          <input id="cp-old" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Password Baru (min. 4 karakter)</label>
+          <input id="cp-new" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Ulangi Password Baru</label>
+          <input id="cp-confirm" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-change-pw')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button onclick="ji_submitChangePw()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow">Simpan Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KELOLA AKUN & PASSWORD GURU (ADMIN) -->
+  <div id="ji-modal-manage-akun" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#06231D]">Kelola Password Guru &amp; Admin</h3>
+          <p class="text-xs text-[#0C342C]/75">Buat password yang <strong>berbeda-beda</strong> untuk tiap guru. Catat password sebelum dibagikan (password tersimpan terenkripsi).</p>
+        </div>
+        <button onclick="ji_closeModal('ji-modal-manage-akun')" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+      </div>
+
+      <div id="ma-missing-wrap" class="hidden space-y-1.5">
+        <p class="text-[11px] font-extrabold uppercase text-amber-900">Guru Belum Memiliki Password:</p>
+        <div id="ma-missing-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="ma-list" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
+
+      <div class="border-t border-[#076653]/15 pt-4 space-y-2">
+        <p class="text-xs font-extrabold uppercase text-[#076653]">Tambah / Ganti Password</p>
+        <input id="ma-account-id" type="hidden">
+        <datalist id="ma-teacher-options"></datalist>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <input id="ma-nama" list="ma-teacher-options" type="text" placeholder="Nama Guru (sama dengan DATA MASTER)" class="px-3 py-2 rounded-xl border border-[#076653]/30 bg-white outline-none">
+          <select id="ma-peran" class="px-3 py-2 rounded-xl border border-[#076653]/30 bg-white outline-none">
+            <option value="GURU">GURU</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+          <div class="flex gap-1.5">
+            <input id="ma-pw" type="password" placeholder="Password baru (min. 4 karakter)" class="flex-1 px-3 py-2 rounded-xl border border-[#076653]/30 bg-white outline-none">
+            <button type="button" onclick="ji_togglePwVisibility('ma-pw', this)" class="px-2.5 rounded-xl bg-white border border-[#076653]/30 text-xs">👁️</button>
+          </div>
+          <input id="ma-email" type="text" placeholder="Catatan / Email (opsional)" class="px-3 py-2 rounded-xl border border-[#076653]/30 bg-white outline-none">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button onclick="ji_resetAkunForm()" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Reset Form</button>
+          <button onclick="ji_submitSaveAkun()" class="px-4 py-2 rounded-xl ji-btn-primary text-xs font-bold shadow">Simpan Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH SISWA -->
+  <div id="ji-modal-tambah-siswa" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <h3 class="text-lg font-extrabold text-[#06231D]">+ Tambah Siswa Bimbingan</h3>
+      <p class="text-xs text-[#0C342C]/80">Guru: <strong id="ts-guru-label">-</strong></p>
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kode Siswa (Unik)</label>
+            <input id="ts-kode" type="text" placeholder="Contoh: E6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653] uppercase">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kelas</label>
+            <input id="ts-kelas" type="text" placeholder="I / II / TK A" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Nama Lengkap Siswa</label>
+          <input id="ts-nama" type="text" placeholder="Nama lengkap siswa" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-tambah-siswa')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button onclick="ji_submitTambahSiswa()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow">Simpan Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT SISWA -->
+  <div id="ji-modal-edit-siswa" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <h3 class="text-lg font-extrabold text-[#06231D]">Edit Data Siswa</h3>
+      <p class="text-xs text-[#0C342C]/80">Guru: <strong id="es-guru-label">-</strong></p>
+      <input id="es-row" type="hidden">
+      <input id="es-kode-lama" type="hidden">
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kode Siswa</label>
+            <input id="es-kode" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653] uppercase">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kelas</label>
+            <input id="es-kelas" type="text" placeholder="I / II / TK A" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+          </div>
+        </div>
+        <p id="es-kelas-note" class="hidden text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">Header tanggal 1–31 di DATA MASTER belum terbaca sehingga kolom Kelas belum dapat dibuat otomatis.</p>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Nama Lengkap Siswa</label>
+          <input id="es-nama" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-edit-siswa')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button onclick="ji_submitEditSiswa()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BACK-UP SISWA -->
+  <div id="ji-modal-backup" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <div>
+        <h3 class="text-lg font-extrabold text-[#06231D]">Ambil Back-up Siswa</h3>
+        <p class="text-xs text-[#0C342C]/80 mt-0.5">Menampilkan siswa dari guru <strong>Tidak Hadir</strong> atau siswa sisa dari guru <strong>Setengah Hari</strong> pada tanggal <strong id="bk-tgl-label">-</strong>.</p>
+      </div>
+      <div id="bk-list-container" class="max-h-80 overflow-y-auto space-y-3 pr-1"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-backup')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Tutup</button>
+        <button id="bk-btn-simpan" onclick="ji_submitBackup()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow">Simpan &amp; Kunci Back-up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH GURU -->
+  <div id="ji-modal-tambah-guru" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <h3 class="text-lg font-extrabold text-[#06231D]">+ Tambah Guru &amp; Password</h3>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Nama Lengkap Guru</label>
+          <input id="tg-nama" type="text" placeholder="Contoh: Siti Aminah, S.Pd." class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Password Awal Guru (min. 4 karakter)</label>
+          <div class="flex gap-1.5">
+            <input id="tg-password" type="password" placeholder="Buat password unik" class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+            <button type="button" onclick="ji_togglePwVisibility('tg-password', this)" class="px-3 rounded-xl bg-white border border-[#076653]/30 text-sm">👁️</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Catatan / Email (Opsional)</label>
+          <input id="tg-email" type="text" placeholder="Boleh dikosongkan" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kode Awal</label>
+            <input id="tg-kode" type="text" placeholder="C" maxlength="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653] uppercase">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Kelas Awal</label>
+            <input id="tg-kelas" type="text" placeholder="I / II / TK A" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Nama Siswa Pertama (Opsional)</label>
+          <input id="tg-siswa" type="text" placeholder="Kosongkan jika diisi nanti" class="w-full px-3.5 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none focus:ring-2 focus:ring-[#076653]">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-tambah-guru')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button onclick="ji_submitTambahGuru()" class="px-5 py-2 rounded-xl ji-btn-primary text-sm font-bold shadow">Simpan Guru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RESET BULAN -->
+  <div id="ji-modal-reset" class="ji-modal hidden fixed inset-0 z-50 bg-[#06231D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDEE] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-[#076653]/25">
+      <h3 class="text-lg font-extrabold text-[#06231D]">Arsip &amp; Reset Bulan Baru</h3>
+      <p class="text-sm text-[#0C342C]">Mencadangkan <code>DATA MASTER</code> bulan ini ke tab arsip baru lalu mengosongkan kolom tanggal 1–31.</p>
+      <div>
+        <label class="block text-xs font-bold text-[#0C342C] uppercase mb-1">Nama Bulan &amp; Tahun Baru</label>
+        <input id="ji-input-bulan-baru" type="text" placeholder="Contoh: JANUARI 2027" class="w-full px-4 py-2.5 rounded-xl border border-[#076653]/30 bg-white outline-none text-sm font-semibold uppercase">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="ji_closeModal('ji-modal-reset')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">Batal</button>
+        <button onclick="ji_confirmReset()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow">Arsipkan &amp; Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ji-print-area"></div>
+
+  <script>
+    var JI_API_URL = 'https://script.google.com/macros/s/AKfycbwz1PaOlke9nPI4ydCcB5UKZS5XIdcbyMK-MAtLJPpZwh9OdAfkKtpyCcjKzgeihYIQ/exec';
+
+    function ji_apiCall(action, args) {
+      return fetch(JI_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, args: args || [] })
+      })
+      .then(function(res) {
+        return res.text().then(function(txt) {
+          var json;
+          try {
+            json = JSON.parse(txt);
+          } catch (e) {
+            throw new Error('Respon server bukan JSON. Pastikan doPost(e) sudah ditambahkan di Apps Script, dideploy sebagai Versi baru, dan akses diset ke "Siapa saja".');
+          }
+          if (!json.ok) throw new Error(json.error || 'Terjadi kesalahan pada server.');
+          return json.data;
+        });
+      })
+      .catch(function(err) {
+        if (err && err.message === 'Failed to fetch') {
+          throw new Error('Gagal terhubung ke server Google Apps Script. Periksa koneksi internet atau URL Web App.');
+        }
+        throw err;
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+
+    var JI_GURU_PALETTE = [
+      { bg: '#ECFDF5', nameBg: '#D1FAE5', accent: '#047857', border: '#6EE7B7' },
+      { bg: '#EFF6FF', nameBg: '#DBEAFE', accent: '#1D4ED8', border: '#93C5FD' },
+      { bg: '#FFFBEB', nameBg: '#FEF3C7', accent: '#B45309', border: '#FCD34D' },
+      { bg: '#F5F3FF', nameBg: '#EDE9FE', accent: '#6D28D9', border: '#C4B5FD' },
+      { bg: '#FFF1F2', nameBg: '#FFE4E6', accent: '#BE123C', border: '#FDA4AF' },
+      { bg: '#F0FDFA', nameBg: '#CCFBF1', accent: '#0F766E', border: '#5EEAD4' },
+      { bg: '#FFF7ED', nameBg: '#FFEDD5', accent: '#C2410C', border: '#FDBA74' },
+      { bg: '#EEF2FF', nameBg: '#E0E7FF', accent: '#4338CA', border: '#A5B4FC' },
+      { bg: '#F7FEE7', nameBg: '#ECFCCB', accent: '#4D7C0F', border: '#BEF264' },
+      { bg: '#FDF4FF', nameBg: '#FAE8FF', accent: '#A21CAF', border: '#F0ABFC' }
+    ];
+
+    function ji_getGuruColor(no) {
+      var idx = Math.max(Number(no || 1) - 1, 0) % JI_GURU_PALETTE.length;
+      return JI_GURU_PALETTE[idx];
+    }
+
+    var jiState = {
+      token: '',
+      publicData: null,
+      detail: null,
+      draftStatus: {},
+      backupDraft: {},
+      selectedTanggal: 0,
+      dateInitialized: false
+    };
+
+    try { jiState.token = sessionStorage.getItem('ji_session_token') || ''; } catch (e) {}
+
+    function ji_saveToken(tok) {
+      jiState.token = tok || '';
+      try {
+        if (tok) sessionStorage.setItem('ji_session_token', tok);
+        else sessionStorage.removeItem('ji_session_token');
+      } catch (e) {}
+    }
+
+    function ji_togglePwVisibility(inputId, btnEl) {
+      var inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btnEl.textContent = '🙈';
+      } else {
+        inp.type = 'password';
+        btnEl.textContent = '👁️';
+      }
+    }
+
+    function ji_normC(s) {
+      return String(s || '').replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    function ji_esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function ji_el(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function ji_closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function ji_showToast(msg, isError) {
+      var el = document.getElementById('ji-toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl shadow-lg text-white text-sm font-semibold max-w-sm ' + (isError ? 'bg-rose-600' : 'bg-[#076653]');
+      el.classList.remove('hidden');
+      setTimeout(function() { el.classList.add('hidden'); }, 4500);
+    }
+
+    function ji_setLoading(on) {
+      document.getElementById('ji-loading').classList.toggle('hidden', !on);
+    }
+
+    function ji_isLockedForUser(tgl) {
+      var sess = jiState.publicData && jiState.publicData.session;
+      if (!sess || sess.role === 'ADMIN') return false;
+      var si = jiState.publicData.serverInfo;
+      return si.isAfterDeadline || Number(tgl) < si.todayDate;
+    }
+
+    function ji_fillDateDropdowns(defaultDate) {
+      ['ji-home-tgl-select', 'ji-select-tgl'].forEach(function(id) {
+        var sel = document.getElementById(id);
+        sel.innerHTML = '';
+        for (var d = 1; d <= 31; d++) {
+          var opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = 'Tanggal ' + d;
+          if (d === defaultDate) opt.selected = true;
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function ji_syncDate(tgl) {
+      jiState.selectedTanggal = Number(tgl);
+      document.getElementById('ji-home-tgl-select').value = String(tgl);
+      document.getElementById('ji-select-tgl').value = String(tgl);
+    }
+
+    function ji_onHomeDateChange() {
+      ji_syncDate(Number(document.getElementById('ji-home-tgl-select').value));
+      ji_loadPublic();
+    }
+
+    function ji_onDetailDateChange() {
+      var t = Number(document.getElementById('ji-select-tgl').value);
+      ji_syncDate(t);
+      if (jiState.detail) ji_loadTeacherDetail(jiState.detail.nama);
+    }
+
+    function ji_applyPublicData(pub) {
+      jiState.publicData = pub;
+      if (!jiState.dateInitialized) {
+        ji_fillDateDropdowns(pub.serverInfo.todayDate);
+        jiState.selectedTanggal = pub.serverInfo.todayDate;
+        jiState.dateInitialized = true;
+      } else {
+        ji_syncDate(pub.tanggal);
+      }
+
+      document.getElementById('ji-bulan-badge').textContent = pub.bulanAktif;
+      document.getElementById('ji-deadline-badge').textContent = 'Jam Server: ' + pub.serverInfo.timeStr + ' WIB • Batas: ' + pub.serverInfo.deadlineHour + '.00';
+      document.getElementById('stat-guru').textContent = String(pub.stats.totalGuru);
+      document.getElementById('stat-siswa').textContent = String(pub.stats.totalSiswa);
+      document.getElementById('stat-h').textContent = String(pub.stats.totalH);
+      document.getElementById('stat-th').textContent = String(pub.stats.totalTH);
+
+      var sess = pub.session;
+      if (!sess && jiState.token) ji_saveToken('');
+
+      var isLoggedIn = !!sess;
+      var isAdmin = isLoggedIn && sess.role === 'ADMIN';
+
+      document.getElementById('ji-user-display').textContent = isLoggedIn
+        ? (isAdmin ? (sess.assignedGuru || 'ADMIN UTAMA') : sess.assignedGuru)
+        : 'Belum Login — Pilih nama guru untuk masuk';
+      var roleBadge = document.getElementById('ji-user-role-badge');
+      roleBadge.textContent = isLoggedIn ? sess.role : '';
+      roleBadge.classList.toggle('hidden', !isLoggedIn);
+
+      var loginBtn = document.getElementById('ji-btn-login-header');
+      loginBtn.classList.toggle('hidden', isLoggedIn);
+      loginBtn.textContent = pub.adminNeedsSetup ? '⚙️ Aktivasi Admin' : '🔐 Login Admin';
+
+      document.getElementById('ji-btn-change-pw').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('ji-btn-logout').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('ji-btn-manage-akun').classList.toggle('hidden', !isAdmin);
+      document.getElementById('ji-btn-tambah-guru').classList.toggle('hidden', !isAdmin);
+      document.getElementById('ji-btn-cetak-all').classList.toggle('hidden', !isAdmin);
+      document.getElementById('ji-btn-reset').classList.toggle('hidden', !isAdmin);
+
+      document.getElementById('ji-deadline-banner').classList.toggle('hidden', !ji_isLockedForUser(jiState.selectedTanggal));
+    }
+
+    function ji_loadPublic() {
+      ji_setLoading(true);
+      document.getElementById('ji-error-box').classList.add('hidden');
+      document.getElementById('ji-view-teachers').classList.add('hidden');
+      document.getElementById('ji-view-detail').classList.add('hidden');
+
+      ji_apiCall('ji_getPublicData', [jiState.token, jiState.selectedTanggal || null])
+        .then(function(pub) {
+          ji_setLoading(false);
+          ji_applyPublicData(pub);
+          ji_renderTeachers();
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          document.getElementById('ji-error-box').classList.remove('hidden');
+          document.getElementById('ji-error-text').textContent = e.message;
+        });
+    }
+
+    function ji_refreshCurrent() {
+      if (jiState.detail && jiState.token) {
+        ji_loadTeacherDetail(jiState.detail.nama);
+      } else {
+        ji_loadPublic();
+      }
+    }
+
+    function ji_renderTeachers() {
+      jiState.detail = null;
+      document.getElementById('ji-view-detail').classList.add('hidden');
+      document.getElementById('ji-view-teachers').classList.remove('hidden');
+
+      var pub = jiState.publicData;
+      var sess = pub.session;
+
+      var panel = document.getElementById('ji-absent-alert-panel');
+      var listEl = document.getElementById('ji-absent-alert-list');
+      listEl.innerHTML = '';
+      if (pub.absentSummary.length > 0) {
+        panel.classList.remove('hidden');
+        pub.absentSummary.forEach(function(a) {
+          var statusLbl = a.status === 'SETENGAH HARI' ? 'Setengah Hari' : 'Tidak Hadir';
+          var ket = a.keterangan ? ' (' + a.keterangan + ')' : '';
+          listEl.appendChild(ji_el(
+            'span',
+            'px-3 py-1.5 rounded-xl bg-white border text-xs font-bold ' + (a.status === 'SETENGAH HARI' ? 'border-amber-400 text-amber-900' : 'border-rose-300 text-rose-800'),
+            a.namaGuru + ' — ' + statusLbl + ket + ': ' + a.jumlahDilepas + ' dilepas (' + a.jumlahTerambil + ' sudah di-back-up)'
+          ));
+        });
+      } else {
+        panel.classList.add('hidden');
+      }
+
+      var grid = document.getElementById('ji-teacher-grid');
+      grid.innerHTML = '';
+      if (!pub.teachers.length) {
+        grid.appendChild(ji_el('div', 'col-span-full ji-glass p-6 rounded-2xl text-center text-sm', 'Belum ada data guru terbaca di tab DATA MASTER.'));
+        return;
+      }
+
+      pub.teachers.forEach(function(t) {
+        var col = ji_getGuruColor(t.no);
+        var canOpenDirect = !!sess && (sess.role === 'ADMIN' || ji_normC(sess.assignedGuru) === ji_normC(t.nama));
+        var isBlockedOther = !!sess && sess.role === 'GURU' && ji_normC(sess.assignedGuru) !== ji_normC(t.nama);
+        var isAbs = t.statusHariIni === 'TIDAK HADIR';
+        var isHalf = t.statusHariIni === 'SETENGAH HARI';
+
+        var borderCls = isAbs ? 'border-2 border-rose-400' : isHalf ? 'border-2 border-amber-400' : '';
+        var card = ji_el('div', 'ji-glass ji-card-hover rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-4 ' + borderCls + (isBlockedOther ? ' opacity-65' : ''));
+        card.style.backgroundColor = col.bg;
+        if (!isAbs && !isHalf) {
+          card.style.borderColor = col.border;
+          card.style.borderTopWidth = '4px';
+          card.style.borderTopColor = col.accent;
+        }
+        card.addEventListener('click', function() {
+          ji_onTeacherCardClick(t.nama);
+        });
+
+        var top = ji_el('div');
+        var badgeRow = ji_el('div', 'flex items-center justify-between mb-2.5 gap-2');
+        var badgeCls = isAbs ? 'bg-rose-100 text-rose-800' : isHalf ? 'bg-amber-100 text-amber-900' : '';
+        var badgeTxt = isAbs
+          ? 'Tidak Hadir • ' + t.jumlahSiswaTetap + ' Siswa'
+          : isHalf
+            ? 'Setengah Hari • ' + t.jumlahDilepasHariIni + '/' + t.jumlahSiswaTetap + ' Dilepas'
+            : t.jumlahSiswaTetap + ' Tetap' + (t.jumlahBackupHariIni > 0 ? ' + ' + t.jumlahBackupHariIni + ' Back-up' : '');
+        var badgeEl = ji_el('span', 'px-3 py-1 rounded-lg text-xs font-extrabold ' + badgeCls, badgeTxt);
+        if (!isAbs && !isHalf) {
+          badgeEl.style.backgroundColor = col.nameBg;
+          badgeEl.style.color = col.accent;
+        }
+        badgeRow.appendChild(badgeEl);
+        var noBadge = ji_el('span', 'text-xs font-bold whitespace-nowrap', 'Guru #' + t.no);
+        noBadge.style.color = col.accent;
+        badgeRow.appendChild(noBadge);
+        top.appendChild(badgeRow);
+
+        var nameBox = ji_el('div', 'rounded-xl px-3 py-2 mb-1.5');
+        nameBox.style.backgroundColor = col.nameBg;
+        nameBox.style.borderLeft = '4px solid ' + col.accent;
+        nameBox.appendChild(ji_el('h3', 'font-extrabold text-[#06231D] text-base leading-snug', t.nama));
+        top.appendChild(nameBox);
+
+        var accessHint = canOpenDirect
+          ? '🔓 Klik untuk membuka jurnal'
+          : isBlockedOther
+            ? '🔒 Terkunci (bukan akun Anda)'
+            : (t.hasPassword ? '🔐 Klik untuk masukkan password' : '⚠️ Password belum dibuat Admin');
+        top.appendChild(ji_el('p', 'text-[11px] font-semibold mt-1 ' + (canOpenDirect ? 'text-[#076653]' : 'text-[#0C342C]/65'), accessHint));
+
+        var stats = ji_el('div', 'grid grid-cols-2 gap-3 pt-3 border-t border-[#076653]/15');
+        var boxH = ji_el('div', 'rounded-xl bg-[#E2FBCE]/85 border border-[#076653]/25 px-3 py-2 text-center');
+        boxH.appendChild(ji_el('div', 'text-[10px] font-bold uppercase tracking-wide text-[#076653]', 'Hadir (H)'));
+        boxH.appendChild(ji_el('div', 'text-3xl font-extrabold text-[#076653] leading-tight mt-0.5', String(t.totalH)));
+
+        var boxTH = ji_el('div', 'rounded-xl bg-rose-100/90 border border-rose-200 px-3 py-2 text-center');
+        boxTH.appendChild(ji_el('div', 'text-[10px] font-bold uppercase tracking-wide text-rose-700', 'TH / S / I'));
+        boxTH.appendChild(ji_el('div', 'text-3xl font-extrabold text-rose-600 leading-tight mt-0.5', String(t.totalTH)));
+
+        stats.appendChild(boxH);
+        stats.appendChild(boxTH);
+        card.appendChild(top);
+        card.appendChild(stats);
+        grid.appendChild(card);
+      });
+    }
+
+    function ji_onTeacherCardClick(namaGuru) {
+      var sess = jiState.publicData.session;
+      if (!sess) {
+        ji_openLoginModal(namaGuru);
+        return;
+      }
+      if (sess.role === 'ADMIN' || ji_normC(sess.assignedGuru) === ji_normC(namaGuru)) {
+        ji_loadTeacherDetail(namaGuru);
+      } else {
+        ji_showToast('Akses ditolak. Anda login sebagai "' + sess.assignedGuru + '" dan tidak dapat membuka akun "' + namaGuru + '".', true);
+      }
+    }
+
+    /* =====================================================
+     * LOGIN (PASSWORD SAJA), LOGOUT & AKTIVASI ADMIN
+     * ===================================================== */
+
+    function ji_openLoginModal(targetGuru) {
+      var pub = jiState.publicData;
+      var isSetup = !targetGuru && pub && pub.adminNeedsSetup;
+      var tObj = targetGuru && pub ? pub.teachers.find(function(x) { return ji_normC(x.nama) === ji_normC(targetGuru); }) : null;
+      var noPw = !!(tObj && !tObj.hasPassword);
+
+      document.getElementById('lg-target-guru').value = targetGuru || '';
+      document.getElementById('lg-mode').value = isSetup ? 'SETUP_ADMIN' : 'LOGIN';
+      var pwEl = document.getElementById('lg-password');
+      pwEl.value = '';
+      pwEl.type = 'password';
+      document.getElementById('lg-btn-toggle-pw').textContent = '👁️';
+      document.getElementById('lg-password-confirm').value = '';
+
+      var errEl = document.getElementById('lg-error');
+      var submitBtn = document.getElementById('lg-btn-submit');
+      errEl.classList.add('hidden');
+      submitBtn.disabled = false;
+
+      document.getElementById('lg-setup-notice').classList.toggle('hidden', !isSetup);
+      document.getElementById('lg-confirm-wrap').classList.toggle('hidden', !isSetup);
+      document.getElementById('lg-pw-label').textContent = isSetup ? 'Buat Password Admin (min. 4 karakter)' : 'Password';
+      submitBtn.textContent = isSetup ? 'Aktifkan Admin' : 'Masuk';
+
+      if (isSetup) {
+        document.getElementById('lg-title').textContent = 'Aktivasi Password Admin Pertama';
+        document.getElementById('lg-subtitle').textContent = 'Pengaturan awal satu kali agar setiap akun aman.';
+      } else if (targetGuru) {
+        document.getElementById('lg-title').textContent = 'Masuk: ' + targetGuru;
+        if (noPw) {
+          document.getElementById('lg-subtitle').textContent = pub.adminNeedsSetup
+            ? 'Klik "Aktivasi Admin" di kanan atas dulu untuk mengatur password.'
+            : 'Akun ini belum diaktifkan oleh Admin.';
+          errEl.textContent = 'Password untuk "' + targetGuru + '" belum dibuat oleh Admin.';
+          errEl.classList.remove('hidden');
+          submitBtn.disabled = true;
+        } else {
+          document.getElementById('lg-subtitle').textContent = 'Masukkan password khusus milik "' + targetGuru + '".';
+        }
+      } else {
+        document.getElementById('lg-title').textContent = 'Login Admin / Password';
+        document.getElementById('lg-subtitle').textContent = 'Masukkan password Admin atau password khusus guru Anda.';
+      }
+
+      document.getElementById('ji-modal-login').classList.remove('hidden');
+      if (!noPw) setTimeout(function() { pwEl.focus(); }, 100);
+    }
+
+    function ji_submitLoginModal() {
+      var mode = document.getElementById('lg-mode').value;
+      var pw = document.getElementById('lg-password').value;
+      var confirmPw = document.getElementById('lg-password-confirm').value;
+      var targetGuru = document.getElementById('lg-target-guru').value;
+      var errEl = document.getElementById('lg-error');
+      var btn = document.getElementById('lg-btn-submit');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+
+      if (mode === 'SETUP_ADMIN') {
+        ji_apiCall('ji_setupFirstAdmin', [{ password: pw, confirmPassword: confirmPw, tanggal: jiState.selectedTanggal }])
+          .then(function(r) {
+            btn.disabled = false;
+            ji_saveToken(r.token);
+            ji_closeModal('ji-modal-login');
+            ji_applyPublicData(r.publicData);
+            ji_renderTeachers();
+            ji_showToast(r.message, false);
+          })
+          .catch(function(e) {
+            btn.disabled = false;
+            errEl.textContent = e.message;
+            errEl.classList.remove('hidden');
+          });
+        return;
+      }
+
+      ji_apiCall('ji_login', [{ password: pw, targetGuru: targetGuru, tanggal: jiState.selectedTanggal }])
+        .then(function(r) {
+          btn.disabled = false;
+          ji_saveToken(r.token);
+          ji_closeModal('ji-modal-login');
+          ji_applyPublicData(r.publicData);
+          ji_showToast(r.message, false);
+          if (r.teacherDetail) {
+            ji_renderDetail(r.teacherDetail);
+          } else {
+            ji_renderTeachers();
+          }
+        })
+        .catch(function(e) {
+          btn.disabled = false;
+          errEl.textContent = e.message;
+          errEl.classList.remove('hidden');
+        });
+    }
+
+    function ji_logout() {
+      var tok = jiState.token;
+      ji_saveToken('');
+      ji_setLoading(true);
+      ji_apiCall('ji_logout', [tok])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderTeachers();
+          ji_showToast('Anda telah keluar dari akun.', false);
+        })
+        .catch(function() {
+          ji_setLoading(false);
+          ji_loadPublic();
+        });
+    }
+
+    function ji_openChangePwModal() {
+      ['cp-old', 'cp-new', 'cp-confirm'].forEach(function(id) { document.getElementById(id).value = ''; });
+      document.getElementById('ji-modal-change-pw').classList.remove('hidden');
+    }
+
+    function ji_submitChangePw() {
+      var p = {
+        oldPassword: document.getElementById('cp-old').value,
+        newPassword: document.getElementById('cp-new').value,
+        confirmPassword: document.getElementById('cp-confirm').value
+      };
+      ji_apiCall('ji_changeOwnPassword', [jiState.token, p])
+        .then(function(r) {
+          ji_closeModal('ji-modal-change-pw');
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_showToast(e.message, true); });
+    }
+
+    /* =====================================================
+     * KELOLA AKUN & PASSWORD GURU (ADMIN)
+     * ===================================================== */
+
+    function ji_openManageAkunModal() {
+      ji_resetAkunForm();
+      document.getElementById('ma-list').innerHTML = '<p class="text-xs text-[#0C342C]/70">Memuat daftar akun...</p>';
+      document.getElementById('ma-missing-wrap').classList.add('hidden');
+      document.getElementById('ji-modal-manage-akun').classList.remove('hidden');
+      ji_apiCall('ji_adminGetAkunList', [jiState.token])
+        .then(function(res) { ji_renderAkunList(res); })
+        .catch(function(e) { ji_showToast(e.message, true); });
+    }
+
+    function ji_renderAkunList(res) {
+      var dl = document.getElementById('ma-teacher-options');
+      dl.innerHTML = '';
+      (res.teacherNames || []).forEach(function(nm) {
+        var opt = document.createElement('option');
+        opt.value = nm;
+        dl.appendChild(opt);
+      });
+
+      var missingWrap = document.getElementById('ma-missing-wrap');
+      var missingList = document.getElementById('ma-missing-list');
+      missingList.innerHTML = '';
+      if (res.missingTeachers && res.missingTeachers.length > 0) {
+        missingWrap.classList.remove('hidden');
+        res.missingTeachers.forEach(function(nm) {
+          var chip = ji_el('button', 'px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-bold transition', '+ Buat PW: ' + nm);
+          chip.type = 'button';
+          chip.addEventListener('click', function() {
+            ji_resetAkunForm();
+            document.getElementById('ma-nama').value = nm;
+            document.getElementById('ma-peran').value = 'GURU';
+            document.getElementById('ma-pw').focus();
+          });
+          missingList.appendChild(chip);
+        });
+      } else {
+        missingWrap.classList.add('hidden');
+      }
+
+      var wrap = document.getElementById('ma-list');
+      wrap.innerHTML = '';
+      res.accounts.forEach(function(a) {
+        var row = ji_el('div', 'p-3 rounded-xl bg-white border border-[#076653]/20 flex flex-wrap items-center justify-between gap-2 text-xs');
+        var left = ji_el('div');
+        left.appendChild(ji_el('strong', 'text-[#06231D]', a.namaGuru || '-'));
+        left.appendChild(document.createTextNode(' (' + a.peran + ')'));
+        if (a.email) left.appendChild(ji_el('div', 'text-[11px] text-[#0C342C]/65', a.email));
+        row.appendChild(left);
+
+        var right = ji_el('div', 'flex items-center gap-1.5');
+        right.appendChild(ji_el('span', 'px-2 py-0.5 rounded-full text-[10px] font-bold ' + (a.hasPassword ? 'bg-[#E2FBCE] text-[#076653]' : 'bg-rose-100 text-rose-700'), a.hasPassword ? 'PW Aktif' : 'Belum Diatur'));
+        var editBtn = ji_el('button', 'px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold', 'Ganti PW');
+        editBtn.addEventListener('click', function() {
+          document.getElementById('ma-account-id').value = a.accountId;
+          document.getElementById('ma-nama').value = a.namaGuru;
+          document.getElementById('ma-peran').value = a.peran;
+          document.getElementById('ma-email').value = a.email || '';
+          document.getElementById('ma-pw').value = '';
+          document.getElementById('ma-pw').focus();
+        });
+        var delBtn = ji_el('button', 'px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold', 'Hapus');
+        delBtn.addEventListener('click', function() {
+          if (!confirm('Hapus akun "' + (a.namaGuru || a.email) + '"?')) return;
+          ji_apiCall('ji_adminDeleteAkun', [jiState.token, a.accountId, jiState.selectedTanggal])
+            .then(function(r) {
+              ji_renderAkunList(r.akunData);
+              ji_applyPublicData(r.publicData);
+              if (!jiState.detail) ji_renderTeachers();
+              ji_showToast(r.message, false);
+            })
+            .catch(function(e) { ji_showToast(e.message, true); });
+        });
+        right.appendChild(editBtn);
+        right.appendChild(delBtn);
+        row.appendChild(right);
+        wrap.appendChild(row);
+      });
+    }
+
+    function ji_resetAkunForm() {
+      document.getElementById('ma-account-id').value = '';
+      document.getElementById('ma-nama').value = '';
+      document.getElementById('ma-peran').value = 'GURU';
+      document.getElementById('ma-pw').value = '';
+      document.getElementById('ma-email').value = '';
+    }
+
+    function ji_submitSaveAkun() {
+      var p = {
+        accountId: document.getElementById('ma-account-id').value.trim(),
+        namaGuru: document.getElementById('ma-nama').value.trim(),
+        peran: document.getElementById('ma-peran').value,
+        newPassword: document.getElementById('ma-pw').value,
+        email: document.getElementById('ma-email').value.trim(),
+        tanggal: jiState.selectedTanggal
+      };
+      ji_apiCall('ji_adminSaveAkun', [jiState.token, p])
+        .then(function(r) {
+          ji_resetAkunForm();
+          ji_renderAkunList(r.akunData);
+          ji_applyPublicData(r.publicData);
+          if (!jiState.detail) ji_renderTeachers();
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_showToast(e.message, true); });
+    }
+
+    /* =====================================================
+     * DETAIL GURU, 3 STATUS KEHADIRAN & SETENGAH HARI
+     * ===================================================== */
+
+    function ji_loadTeacherDetail(namaGuru) {
+      ji_setLoading(true);
+      document.getElementById('ji-view-teachers').classList.add('hidden');
+      document.getElementById('ji-view-detail').classList.add('hidden');
+      ji_apiCall('ji_getTeacherDetail', [jiState.token, namaGuru, jiState.selectedTanggal])
+        .then(function(res) {
+          ji_setLoading(false);
+          ji_applyPublicData(res.publicData);
+          ji_renderDetail(res.detail);
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          ji_showToast(e.message, true);
+          if (e.message.indexOf('Sesi login') !== -1) ji_saveToken('');
+          ji_loadPublic();
+        });
+    }
+
+    function ji_backToTeachers() {
+      ji_loadPublic();
+    }
+
+    function ji_renderDetail(d) {
+      jiState.detail = d;
+      ji_syncDate(d.tanggal);
+      document.getElementById('ji-view-teachers').classList.add('hidden');
+      document.getElementById('ji-view-detail').classList.remove('hidden');
+
+      var col = ji_getGuruColor(d.no);
+      var lockedTime = ji_isLockedForUser(d.tanggal);
+      var isAbsent = d.statusGuru === 'TIDAK HADIR';
+      var isHalf = d.statusGuru === 'SETENGAH HARI';
+      var isAdmin = jiState.publicData.session && jiState.publicData.session.role === 'ADMIN';
+
+      var headerBox = document.getElementById('detail-guru-header');
+      headerBox.style.backgroundColor = col.nameBg;
+      headerBox.style.borderColor = col.border;
+      headerBox.style.borderLeft = '5px solid ' + col.accent;
+
+      document.getElementById('detail-guru-nama').textContent = d.nama;
+      document.getElementById('detail-total-h').textContent = String(d.totalH);
+      document.getElementById('detail-total-th').textContent = String(d.totalTH);
+      document.getElementById('status-bar-tgl').textContent = String(d.tanggal);
+
+      var totalHariIni = d.siswa.length + d.myBackups.length;
+      document.getElementById('detail-guru-sub').textContent =
+        d.siswa.length + ' siswa tetap' +
+        (d.myBackups.length > 0 ? ' + ' + d.myBackups.length + ' back-up hari ini = TOTAL ' + totalHariIni + ' SISWA' : '') +
+        (d.totalBackupH + d.totalBackupTH > 0 ? ' • Akumulasi back-up bulan ini: +' + d.totalBackupH + ' H / +' + d.totalBackupTH + ' TH' : '');
+
+      var bar = document.getElementById('ji-guru-status-bar');
+      var tx = document.getElementById('status-bar-text');
+      var actions = document.getElementById('status-bar-actions');
+      var banner = document.getElementById('ji-guru-absent-lock-banner');
+      actions.innerHTML = '';
+
+      var btnHadir = ji_el('button', 'px-3.5 py-2 rounded-xl bg-[#E2FBCE] hover:bg-[#d3f2b6] text-[#076653] text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed', 'Hadir Penuh');
+      btnHadir.disabled = lockedTime;
+      btnHadir.addEventListener('click', function() { ji_changeGuruStatus('HADIR'); });
+
+      var btnHalf = ji_el('button', 'px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed', isHalf ? 'Atur Siswa Dilepas' : 'Setengah Hari / Izin Sebagian');
+      btnHalf.disabled = lockedTime;
+      btnHalf.addEventListener('click', function() { ji_openHalfDayModal(); });
+
+      var btnAbsen = ji_el('button', 'px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed', 'Tidak Hadir Penuh');
+      btnAbsen.disabled = lockedTime;
+      btnAbsen.addEventListener('click', function() { ji_changeGuruStatus('TIDAK HADIR'); });
+
+      var btnBackup = ji_el('button', 'px-3.5 py-2 rounded-xl ji-btn-primary text-xs font-bold shadow transition', d.availableBackupCount > 0 ? '+ Ambil Back-up (' + d.availableBackupCount + ' Siswa)' : '+ Ambil Back-up');
+      btnBackup.disabled = lockedTime || isAbsent;
+      btnBackup.addEventListener('click', function() { ji_openBackupModal(); });
+
+      if (isAbsent) {
+        bar.className = 'ji-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-l-4 border-rose-500';
+        tx.className = 'text-sm font-extrabold text-rose-700';
+        tx.textContent = 'Tidak Hadir Penuh — Semua siswa dikunci & terbuka untuk back-up';
+        banner.classList.remove('hidden');
+        banner.textContent = '⚠️ Guru berstatus Tidak Hadir Penuh pada tanggal ini. Seluruh tombol kehadiran siswa dikunci agar tidak terjadi input ganda.';
+        actions.appendChild(btnHadir);
+        actions.appendChild(btnHalf);
+      } else if (isHalf) {
+        bar.className = 'ji-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-l-4 border-amber-500';
+        tx.className = 'text-sm font-extrabold text-amber-800';
+        tx.textContent = 'Setengah Hari' + (d.keteranganAbsen ? ' (' + d.keteranganAbsen + ')' : '') + ' — ' + d.siswaLepas.length + ' siswa dilepas ke back-up';
+        banner.classList.remove('hidden');
+        banner.textContent = 'ℹ️ Mode Setengah Hari aktif: siswa yang ditandai "Dilepas ke Back-up" otomatis terkunci dan terbuka bagi guru lain, sedangkan siswa lainnya tetap bisa Anda isi.';
+        actions.appendChild(btnHadir);
+        actions.appendChild(btnHalf);
+        actions.appendChild(btnAbsen);
+        actions.appendChild(btnBackup);
+      } else {
+        bar.className = 'ji-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-l-4 border-[#076653]';
+        tx.className = 'text-sm font-extrabold text-[#076653]';
+        tx.textContent = 'Hadir Penuh — Semua data siswa aktif untuk Anda';
+        banner.classList.add('hidden');
+        actions.appendChild(btnHalf);
+        actions.appendChild(btnAbsen);
+        actions.appendChild(btnBackup);
+      }
+
+      var tb = document.getElementById('ji-student-rows');
+      tb.innerHTML = '';
+      jiState.draftStatus = {};
+      var editableCount = 0;
+
+      if (!d.siswa.length) {
+        var emptyTr = ji_el('tr');
+        var emptyTd = ji_el('td', 'py-6 text-center text-sm text-[#0C342C]/60', 'Belum ada siswa terdaftar. Klik "+ Tambah Siswa".');
+        emptyTd.colSpan = 6;
+        emptyTr.appendChild(emptyTd);
+        tb.appendChild(emptyTr);
+      } else {
+        d.siswa.forEach(function(s) {
+          var lockedRow = lockedTime || isAbsent || s.isReleased || !!s.backup;
+          if (!lockedRow) {
+            jiState.draftStatus[s.rowSheet] = s.statusHariIni || '';
+            editableCount++;
+          }
+
+          var tr = ji_el('tr', 'transition ' + (s.isReleased || s.backup ? 'bg-amber-50/80' : ''));
+          if (!s.isReleased && !s.backup) {
+            tr.style.backgroundColor = col.bg;
+          }
+
+          var tdKode = ji_el('td', 'py-3 px-2.5');
+          var kodeBadge = ji_el('span', 'inline-block px-2 py-0.5 rounded-md font-extrabold text-xs', s.kode);
+          kodeBadge.style.backgroundColor = col.nameBg;
+          kodeBadge.style.color = col.accent;
+          tdKode.appendChild(kodeBadge);
+          tr.appendChild(tdKode);
+
+          var tdNama = ji_el('td', 'py-3 px-2.5 font-semibold text-[#06231D]');
+          tdNama.appendChild(document.createTextNode(s.nama));
+          if (s.backup) {
+            tdNama.appendChild(ji_el('span', 'ml-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold', '🔒 Di-back-up: ' + s.backup.guruBackup + ' (' + s.backup.status + ')'));
+          } else if (s.isReleased && isHalf) {
+            tdNama.appendChild(ji_el('span', 'ml-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold', '🔄 Dilepas ke Back-up'));
+          }
+          tr.appendChild(tdNama);
+
+          tr.appendChild(ji_el('td', 'py-3 px-2.5 text-[#0C342C]/80 font-medium', s.kelas || '-'));
+
+          var tdStatus = ji_el('td', 'py-3 px-2.5 text-center');
+          var btnGroup = ji_el('div', 'inline-flex gap-1.5');
+          ['H', 'TH', 'S', 'I'].forEach(function(st) {
+            var cur = s.statusHariIni || '';
+            var btn = ji_el('button', 'ji-btn-status px-3 py-1 rounded-lg border border-[#076653]/25 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed ' + (cur === st ? 'active-' + st : 'bg-white text-[#0C342C] hover:bg-[#E2FBCE]/50'), st);
+            btn.type = 'button';
+            btn.disabled = lockedRow;
+            if (!lockedRow) {
+              btn.addEventListener('click', function() {
+                jiState.draftStatus[s.rowSheet] = st;
+                btnGroup.querySelectorAll('button').forEach(function(x) {
+                  x.className = 'ji-btn-status px-3 py-1 rounded-lg border border-[#076653]/25 text-xs font-bold transition bg-white text-[#0C342C] hover:bg-[#E2FBCE]/50';
+                });
+                btn.className = 'ji-btn-status px-3 py-1 rounded-lg border border-[#076653]/25 text-xs font-bold transition active-' + st;
+              });
+            }
+            btnGroup.appendChild(btn);
+          });
+          tdStatus.appendChild(btnGroup);
+          tr.appendChild(tdStatus);
+
+          var tdRekap = ji_el('td', 'py-3 px-2.5 text-center font-bold text-xs whitespace-nowrap');
+          tdRekap.appendChild(ji_el('span', 'text-[#076653]', String(s.totalH)));
+          tdRekap.appendChild(document.createTextNode(' / '));
+          tdRekap.appendChild(ji_el('span', 'text-rose-600', String(s.totalTH)));
+          tr.appendChild(tdRekap);
+
+          var tdAksi = ji_el('td', 'py-3 px-2.5 text-center');
+          var editBtn = ji_el('button', 'px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-[#076653]/20 text-[#0C342C] text-[11px] font-bold transition', 'Edit');
+          editBtn.addEventListener('click', function() { ji_openEditSiswaModal(s); });
+          tdAksi.appendChild(editBtn);
+          tr.appendChild(tdAksi);
+
+          tb.appendChild(tr);
+        });
+      }
+
+      document.getElementById('ji-btn-save').disabled = lockedTime || isAbsent || editableCount === 0;
+      document.getElementById('ji-btn-mark-all').disabled = lockedTime || isAbsent || editableCount === 0;
+
+      var bs = document.getElementById('ji-my-backup-section');
+      var bl = document.getElementById('ji-my-backup-list');
+      bl.innerHTML = '';
+      if (d.myBackups.length > 0) {
+        bs.classList.remove('hidden');
+        d.myBackups.forEach(function(x) {
+          var row = ji_el('div', 'flex flex-wrap items-center justify-between gap-2 bg-[#E2FBCE]/50 px-4 py-2.5 rounded-xl border border-[#076653]/25 text-xs');
+          var info = ji_el('div');
+          info.appendChild(ji_el('strong', 'text-[#076653]', x.kode));
+          info.appendChild(document.createTextNode(' — '));
+          info.appendChild(ji_el('strong', 'text-[#06231D]', x.namaSiswa));
+          info.appendChild(ji_el('span', 'text-[#0C342C]/70 ml-1', '(Back-up dari ' + x.guruAsli + ' • 🔒 Terkunci)'));
+          row.appendChild(info);
+
+          var right = ji_el('div', 'flex items-center gap-2');
+          right.appendChild(ji_el('span', 'px-3 py-1 rounded-full font-extrabold ' + (x.status === 'H' ? 'bg-[#076653] text-white' : 'bg-rose-600 text-white'), x.status));
+          if (isAdmin) {
+            var delBtn = ji_el('button', 'px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-[11px]', 'Hapus');
+            delBtn.addEventListener('click', function() { ji_deleteBackup(x); });
+            right.appendChild(delBtn);
+          }
+          row.appendChild(right);
+          bl.appendChild(row);
+        });
+      } else {
+        bs.classList.add('hidden');
+      }
+    }
+
+    function ji_changeGuruStatus(newStatus) {
+      var d = jiState.detail;
+      var msg = newStatus === 'TIDAK HADIR'
+        ? 'Tandai "' + d.nama + '" TIDAK HADIR PENUH pada tanggal ' + d.tanggal + '? Semua siswa akan terkunci & terbuka untuk back-up.'
+        : 'Kembalikan "' + d.nama + '" ke status HADIR PENUH pada tanggal ' + d.tanggal + '?';
+      if (!confirm(msg)) return;
+
+      ji_setLoading(true);
+      ji_apiCall('ji_setStatusGuruHarian', [jiState.token, { tanggal: d.tanggal, namaGuru: d.nama, status: newStatus, keterangan: '', siswaLepas: [] }])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          ji_showToast(e.message, true);
+        });
+    }
+
+    function ji_openHalfDayModal() {
+      var d = jiState.detail;
+      document.getElementById('hd-guru-label').textContent = d.nama;
+      document.getElementById('hd-tgl-label').textContent = String(d.tanggal);
+      document.getElementById('hd-ket').value = d.keteranganAbsen || '';
+
+      var wrap = document.getElementById('hd-student-list');
+      wrap.innerHTML = '';
+      var isAlreadyHalf = d.statusGuru === 'SETENGAH HARI';
+
+      d.siswa.forEach(function(s) {
+        var lockedBackup = !!s.backup;
+        var isChecked = lockedBackup || (isAlreadyHalf ? s.isReleased : !s.statusHariIni);
+        var row = ji_el('label', 'p-3 rounded-xl border flex items-center justify-between gap-2 text-xs ' + (lockedBackup ? 'bg-slate-100 border-slate-300 opacity-80 cursor-not-allowed' : 'bg-white border-[#076653]/20 cursor-pointer'));
+        var left = ji_el('div', 'flex items-center gap-2.5');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'hd-cb w-4 h-4 accent-amber-600 shrink-0';
+        cb.value = s.kode;
+        cb.checked = isChecked;
+        cb.disabled = lockedBackup;
+
+        var info = ji_el('div');
+        info.appendChild(ji_el('strong', 'text-[#06231D]', s.nama + ' (' + s.kode + ')'));
+        var subText = lockedBackup
+          ? '🔒 Sudah diambil: ' + s.backup.guruBackup + ' — tidak bisa ditarik'
+          : (s.statusHariIni ? 'Sudah diisi hari ini: ' + s.statusHariIni + ' (jika dicentang akan dihapus & dilepas)' : 'Belum diisi hari ini');
+        info.appendChild(ji_el('div', 'text-[10px] ' + (lockedBackup ? 'text-rose-700 font-bold' : s.statusHariIni ? 'text-[#076653]' : 'text-amber-700 font-semibold'), subText));
+
+        left.appendChild(cb);
+        left.appendChild(info);
+        row.appendChild(left);
+        wrap.appendChild(row);
+      });
+
+      document.getElementById('ji-modal-halfday').classList.remove('hidden');
+    }
+
+    function ji_submitHalfDay() {
+      var d = jiState.detail;
+      var ket = document.getElementById('hd-ket').value.trim();
+      var selectedCodes = [];
+      document.querySelectorAll('.hd-cb').forEach(function(cb) {
+        if (cb.checked) selectedCodes.push(cb.value);
+      });
+      if (!selectedCodes.length) {
+        ji_showToast('Centang minimal 1 siswa yang dilepas ke back-up.', true);
+        return;
+      }
+      ji_closeModal('ji-modal-halfday');
+      ji_setLoading(true);
+      ji_apiCall('ji_setStatusGuruHarian', [jiState.token, { tanggal: d.tanggal, namaGuru: d.nama, status: 'SETENGAH HARI', keterangan: ket, siswaLepas: selectedCodes }])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          ji_showToast(e.message, true);
+        });
+    }
+
+    function ji_markAllHadir() {
+      var rows = document.querySelectorAll('#ji-student-rows tr');
+      rows.forEach(function(tr) {
+        var btns = tr.querySelectorAll('.ji-btn-status');
+        if (!btns.length || btns[0].disabled) return;
+        btns.forEach(function(b, idx) {
+          b.className = 'ji-btn-status px-3 py-1 rounded-lg border border-[#076653]/25 text-xs font-bold transition ' + (idx === 0 ? 'active-H' : 'bg-white text-[#0C342C] hover:bg-[#E2FBCE]/50');
+        });
+      });
+      Object.keys(jiState.draftStatus).forEach(function(rs) { jiState.draftStatus[rs] = 'H'; });
+    }
+
+    function ji_saveAttendance() {
+      var d = jiState.detail;
+      var rec = Object.keys(jiState.draftStatus).map(function(rs) {
+        return { rowSheet: Number(rs), status: jiState.draftStatus[rs] };
+      });
+      if (!rec.length) {
+        ji_showToast('Tidak ada siswa aktif untuk disimpan.', true);
+        return;
+      }
+      var btn = document.getElementById('ji-btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      ji_apiCall('ji_simpanAbsensiHarian', [jiState.token, { tanggal: d.tanggal, namaGuru: d.nama, records: rec }])
+        .then(function(r) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kehadiran';
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kehadiran';
+          ji_showToast(e.message, true);
+        });
+    }
+
+    /* =====================================================
+     * BACK-UP SISWA (TERKUNCI UNTUK GURU MAUPUN ADMIN)
+     * ===================================================== */
+
+    function ji_openBackupModal() {
+      var d = jiState.detail;
+      document.getElementById('bk-tgl-label').textContent = String(d.tanggal);
+      var container = document.getElementById('bk-list-container');
+      container.innerHTML = '<p class="text-xs text-[#0C342C]/70 text-center p-4">Memuat daftar siswa back-up...</p>';
+      document.getElementById('bk-btn-simpan').classList.add('hidden');
+      jiState.backupDraft = {};
+      document.getElementById('ji-modal-backup').classList.remove('hidden');
+
+      ji_apiCall('ji_getAvailableBackups', [jiState.token, d.nama, d.tanggal])
+        .then(function(res) { ji_renderBackupModal(res); })
+        .catch(function(e) {
+          container.innerHTML = '';
+          container.appendChild(ji_el('div', 'p-4 text-xs text-rose-700 bg-rose-50 rounded-xl', e.message));
+        });
+    }
+
+    function ji_renderBackupModal(res) {
+      var d = jiState.detail;
+      var container = document.getElementById('bk-list-container');
+      var saveBtn = document.getElementById('bk-btn-simpan');
+      container.innerHTML = '';
+
+      if (!res.groups.length) {
+        container.appendChild(ji_el('div', 'p-6 text-center text-sm text-[#0C342C]/75 bg-white rounded-2xl border border-dashed border-[#076653]/30', 'Tidak ada guru lain yang berstatus Tidak Hadir atau Setengah Hari pada tanggal ' + res.tanggal + '.'));
+        saveBtn.classList.add('hidden');
+        return;
+      }
+
+      var selectable = 0;
+      res.groups.forEach(function(grp) {
+        var box = ji_el('div', 'space-y-2');
+        var labelTitle = grp.statusGuru === 'SETENGAH HARI'
+          ? 'Sisa Sesi — ' + grp.guruAsli + (grp.keterangan ? ' (' + grp.keterangan + ')' : '')
+          : 'Tidak Hadir Penuh — ' + grp.guruAsli;
+        box.appendChild(ji_el('div', 'text-[11px] font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg border ' + (grp.statusGuru === 'SETENGAH HARI' ? 'text-amber-900 bg-amber-100 border-amber-300' : 'text-rose-900 bg-rose-100 border-rose-200'), labelTitle + ' (' + grp.students.length + ' siswa)'));
+
+        if (!grp.students.length) {
+          box.appendChild(ji_el('div', 'p-3 text-xs text-[#0C342C]/70 bg-white rounded-xl border', 'Belum ada siswa yang dilepas / terdaftar.'));
+          container.appendChild(box);
+          return;
+        }
+
+        grp.students.forEach(function(s) {
+          var ex = s.existingBackup;
+          var lockedItem = !!ex;
+          var key = ji_normC(grp.guruAsli) + '|' + ji_normC(s.kode);
+          if (!lockedItem) selectable++;
+
+          var row = ji_el('div', 'p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs ' + (lockedItem ? 'bg-slate-100 border-slate-300 opacity-75' : 'bg-white border-[#076653]/20'));
+          var label = ji_el('label', 'flex items-center gap-2.5 ' + (lockedItem ? 'cursor-not-allowed' : 'cursor-pointer'));
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'w-4 h-4 accent-[#076653] shrink-0';
+          cb.disabled = lockedItem;
+          cb.checked = !!ex && ji_normC(ex.guruBackup) === ji_normC(d.nama);
+
+          var textWrap = ji_el('div');
+          textWrap.appendChild(ji_el('strong', 'text-[#06231D]', s.nama + ' (' + s.kode + ')'));
+          textWrap.appendChild(ji_el('div', 'text-[10px] ' + (ex ? 'text-rose-700 font-bold' : 'text-[#0C342C]/70'), ex ? '🔒 Terkunci — Sudah diambil: ' + ex.guruBackup + ' (' + ex.status + ')' : 'Kelas: ' + (s.kelas || '-')));
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+
+          var sel = document.createElement('select');
+          sel.className = 'px-2.5 py-1.5 rounded-lg border border-[#076653]/30 font-bold text-[#06231D] bg-[#FFFDEE] disabled:opacity-50';
+          sel.disabled = lockedItem;
+          [{ v: 'H', l: 'H (Hadir)' }, { v: 'TH', l: 'TH (Alfa)' }, { v: 'S', l: 'S (Sakit)' }, { v: 'I', l: 'I (Izin)' }].forEach(function(o) {
+            var opt = document.createElement('option');
+            opt.value = o.v;
+            opt.textContent = o.l;
+            if (ex && ex.status === o.v) opt.selected = true;
+            sel.appendChild(opt);
+          });
+
+          cb.addEventListener('change', function() {
+            if (cb.checked) jiState.backupDraft[key] = { kode: s.kode, namaSiswa: s.nama, kelas: s.kelas || '', guruAsli: grp.guruAsli, status: sel.value };
+            else delete jiState.backupDraft[key];
+          });
+          sel.addEventListener('change', function() {
+            if (jiState.backupDraft[key]) jiState.backupDraft[key].status = sel.value;
+          });
+
+          row.appendChild(label);
+          row.appendChild(sel);
+          box.appendChild(row);
+        });
+        container.appendChild(box);
+      });
+
+      saveBtn.classList.toggle('hidden', selectable === 0);
+    }
+
+    function ji_submitBackup() {
+      var items = Object.keys(jiState.backupDraft).map(function(k) { return jiState.backupDraft[k]; });
+      if (!items.length) { ji_showToast('Centang minimal satu siswa terlebih dahulu.', true); return; }
+      var d = jiState.detail;
+      ji_closeModal('ji-modal-backup');
+      ji_setLoading(true);
+      ji_apiCall('ji_simpanBackupSiswa', [jiState.token, { tanggal: d.tanggal, guruBackup: d.nama, items: items }])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          ji_showToast('Gagal back-up: ' + e.message, true);
+        });
+    }
+
+    function ji_deleteBackup(item) {
+      if (!confirm('Hapus back-up "' + item.namaSiswa + '" agar terbuka kembali?')) return;
+      ji_setLoading(true);
+      ji_apiCall('ji_hapusBackupSiswa', [jiState.token, { tanggal: item.tanggal, kode: item.kode, guruAsli: item.guruAsli, viewGuru: jiState.detail.nama }])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) {
+          ji_setLoading(false);
+          ji_showToast(e.message, true);
+        });
+    }
+
+    /* =====================================================
+     * TAMBAH/EDIT SISWA, GURU, RESET & PRINT 2 HALAMAN BERWARNA
+     * ===================================================== */
+
+    function ji_openTambahSiswaModal() {
+      document.getElementById('ts-guru-label').textContent = jiState.detail.nama;
+      ['ts-kode', 'ts-kelas', 'ts-nama'].forEach(function(id) { document.getElementById(id).value = ''; });
+      document.getElementById('ji-modal-tambah-siswa').classList.remove('hidden');
+    }
+
+    function ji_submitTambahSiswa() {
+      var p = {
+        namaGuru: jiState.detail.nama,
+        tanggal: jiState.detail.tanggal,
+        kodeSiswa: document.getElementById('ts-kode').value.trim(),
+        kelasSiswa: document.getElementById('ts-kelas').value.trim(),
+        namaSiswa: document.getElementById('ts-nama').value.trim()
+      };
+      if (!p.kodeSiswa || !p.namaSiswa) { ji_showToast('Kode dan nama siswa wajib diisi!', true); return; }
+      ji_closeModal('ji-modal-tambah-siswa');
+      ji_setLoading(true);
+      ji_apiCall('ji_tambahSiswaBaru', [jiState.token, p])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_setLoading(false); ji_showToast(e.message, true); });
+    }
+
+    function ji_openEditSiswaModal(s) {
+      document.getElementById('es-guru-label').textContent = jiState.detail.nama;
+      document.getElementById('es-row').value = String(s.rowSheet);
+      document.getElementById('es-kode-lama').value = s.kode;
+      document.getElementById('es-kode').value = s.kode;
+      document.getElementById('es-kelas').value = s.kelas || '';
+      document.getElementById('es-kelas').disabled = !jiState.detail.hasKelasCol;
+      document.getElementById('es-kelas-note').classList.toggle('hidden', !!jiState.detail.hasKelasCol);
+      document.getElementById('es-nama').value = s.nama;
+      document.getElementById('ji-modal-edit-siswa').classList.remove('hidden');
+    }
+
+    function ji_submitEditSiswa() {
+      var p = {
+        namaGuru: jiState.detail.nama,
+        tanggal: jiState.detail.tanggal,
+        rowSheet: Number(document.getElementById('es-row').value),
+        kodeLama: document.getElementById('es-kode-lama').value.trim(),
+        kodeBaru: document.getElementById('es-kode').value.trim(),
+        kelasBaru: document.getElementById('es-kelas').value.trim(),
+        namaBaru: document.getElementById('es-nama').value.trim()
+      };
+      if (!p.kodeBaru || !p.namaBaru) { ji_showToast('Kode dan nama siswa wajib diisi!', true); return; }
+      ji_closeModal('ji-modal-edit-siswa');
+      ji_setLoading(true);
+      ji_apiCall('ji_editSiswa', [jiState.token, p])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderDetail(r.detail);
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_setLoading(false); ji_showToast(e.message, true); });
+    }
+
+    function ji_openTambahGuruModal() {
+      ['tg-nama', 'tg-password', 'tg-email', 'tg-kode', 'tg-kelas', 'tg-siswa'].forEach(function(id) { document.getElementById(id).value = ''; });
+      document.getElementById('ji-modal-tambah-guru').classList.remove('hidden');
+    }
+
+    function ji_submitTambahGuru() {
+      var p = {
+        namaGuru: document.getElementById('tg-nama').value.trim(),
+        passwordAwal: document.getElementById('tg-password').value,
+        emailGuru: document.getElementById('tg-email').value.trim(),
+        kodeAwal: document.getElementById('tg-kode').value.trim() || 'I',
+        kelasAwal: document.getElementById('tg-kelas').value.trim(),
+        namaSiswaAwal: document.getElementById('tg-siswa').value.trim(),
+        tanggal: jiState.selectedTanggal
+      };
+      if (!p.namaGuru || p.passwordAwal.length < 4) {
+        ji_showToast('Nama guru dan password minimal 4 karakter wajib diisi!', true);
+        return;
+      }
+      ji_closeModal('ji-modal-tambah-guru');
+      ji_setLoading(true);
+      ji_apiCall('ji_tambahGuruBaru', [jiState.token, p])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderTeachers();
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_setLoading(false); ji_showToast(e.message, true); });
+    }
+
+    function ji_openResetModal() {
+      document.getElementById('ji-modal-reset').classList.remove('hidden');
+    }
+
+    function ji_confirmReset() {
+      var b = document.getElementById('ji-input-bulan-baru').value.trim();
+      if (!b) { ji_showToast('Masukkan nama bulan dan tahun baru!', true); return; }
+      ji_closeModal('ji-modal-reset');
+      ji_setLoading(true);
+      ji_apiCall('ji_arsipDanResetBulan', [jiState.token, b])
+        .then(function(r) {
+          ji_setLoading(false);
+          ji_applyPublicData(r.publicData);
+          ji_renderTeachers();
+          ji_showToast(r.message, false);
+        })
+        .catch(function(e) { ji_setLoading(false); ji_showToast(e.message, true); });
+    }
+
+    function ji_getCellClass(v) {
+      return v === 'H' ? 'ji-cell-h' : v === 'TH' ? 'ji-cell-th' : v === 'S' ? 'ji-cell-s' : v === 'I' ? 'ji-cell-i' : '';
+    }
+
+    function ji_buildPrintSignBlock(yr, rightLabel, rightName) {
+      return '<div class="ji-print-sign" style="display:flex;justify-content:space-between;margin-top:22px;font-size:10px;padding:0 24px;">' +
+        '<div style="text-align:center;"><p style="margin:0;">Mengetahui,</p><p style="margin:2px 0 42px 0;">Kepala Sekolah</p><p style="margin:0;font-weight:bold;text-decoration:underline;">( __________________________ )</p></div>' +
+        '<div style="text-align:center;"><p style="margin:0;">Palangka Raya, ________________ ' + ji_esc(yr) + '</p><p style="margin:2px 0 42px 0;">' + ji_esc(rightLabel) + '</p><p style="margin:0;font-weight:bold;text-decoration:underline;">' + ji_esc(rightName) + '</p></div></div>';
+    }
+
+    function ji_renderPrint(res, titleGuru) {
+      var area = document.getElementById('ji-print-area');
+      var m = String(res.bulanAktif || '').match(/(\d{4})/);
+      var yr = m ? m[1] : String(new Date().getFullYear());
+      var orderMap = res.teacherOrderMap || {};
+
+      var thDays = '';
+      for (var d = 1; d <= 31; d++) thDays += '<th class="col-day">' + d + '</th>';
+
+      var summaryRows = '';
+      var detailRows = '';
+      var noSiswa = 1;
+      var gh = 0;
+      var gt = 0;
+
+      res.teachers.forEach(function(g, gIdx) {
+        var col = ji_getGuruColor(g.no || orderMap[ji_normC(g.nama)] || (gIdx + 1));
+        gh += g.totalH;
+        gt += g.totalTH;
+
+        summaryRows += '<tr>' +
+          '<td style="width:45px;background-color:' + col.bg + ';">' + (gIdx + 1) + '</td>' +
+          '<td class="text-left-cell" style="background-color:' + col.nameBg + ';border-left:4px solid ' + col.accent + ';color:#06231D;"><strong>' + ji_esc(g.nama) + '</strong></td>' +
+          '<td class="ji-cell-h" style="width:130px;font-size:12px;">' + g.totalH + '</td>' +
+          '<td class="ji-cell-th" style="width:150px;font-size:12px;">' + g.totalTH + '</td>' +
+          '</tr>';
+
+        g.siswa.forEach(function(s, i) {
+          var cl = '';
+          for (var d = 1; d <= 31; d++) {
+            var v = s.absensi[d] || '';
+            var cls = ji_getCellClass(v);
+            cl += '<td class="col-day ' + cls + '"' + (cls ? '' : ' style="background-color:' + col.bg + ';"') + '>' + ji_esc(v) + '</td>';
+          }
+          var rowClass = (i === 0 && gIdx > 0) ? 'ji-print-group-start' : '';
+          var guruTdStyle = 'max-width:105px;background-color:' + col.nameBg + ';border-left:4px solid ' + col.accent + ';' + (i > 0 ? 'border-top-color:' + col.border + ';' : '');
+          detailRows += '<tr class="' + rowClass + '">' +
+            '<td style="background-color:' + col.bg + ';">' + (noSiswa++) + '</td>' +
+            (titleGuru ? '' : '<td class="text-left-cell" style="' + guruTdStyle + '">' + (i === 0 ? '<strong style="color:#06231D;">' + ji_esc(g.nama) + '</strong>' : '') + '</td>') +
+            '<td style="background-color:' + col.nameBg + ';color:' + col.accent + ';"><strong>' + ji_esc(s.kode) + '</strong></td>' +
+            '<td class="text-left-cell" style="max-width:125px;background-color:' + col.bg + ';">' + ji_esc(s.nama) + '</td>' +
+            '<td style="background-color:' + col.bg + ';">' + ji_esc(s.kelas || '-') + '</td>' +
+            cl +
+            '<td class="ji-cell-h">' + s.totalH + '</td>' +
+            '<td class="ji-cell-th">' + s.totalTH + '</td>' +
+            '</tr>';
+        });
+      });
+
+      /* HALAMAN 1: REKAPITULASI KEHADIRAN PER GURU (H & TH) */
+      var summaryHtml =
+        '<div class="ji-print-summary-page">' +
+        '<div style="text-align:center;border-bottom:2px solid #0C342C;padding-bottom:6px;margin-bottom:10px;">' +
+        '<h2 style="margin:0;font-size:15px;font-weight:bold;color:#0C342C;">SKH MELATI CERIA PALANGKA RAYA</h2>' +
+        '<h3 style="margin:3px 0 0 0;font-size:12px;font-weight:bold;">REKAPITULASI KEHADIRAN KELAS INDIVIDUAL</h3>' +
+        '<p style="margin:2px 0 0 0;font-size:10px;">Bulan: <strong>' + ji_esc(res.bulanAktif) + '</strong> | ' + ji_esc(titleGuru ? 'Guru: ' + titleGuru : 'Rekap Seluruh Guru') + '</p></div>' +
+        '<table class="ji-print-summary-table">' +
+        '<thead><tr><th style="width:45px;">No</th><th>Nama Guru</th><th style="width:130px;">Hadir (H)</th><th style="width:150px;">Tidak Hadir (TH)</th></tr></thead>' +
+        '<tbody>' + summaryRows +
+        '<tr style="background:#f8fafc;font-weight:bold;"><td colspan="2" style="text-align:right;padding-right:10px;">TOTAL KESELURUHAN (TERMASUK BACK-UP)</td>' +
+        '<td class="ji-cell-h" style="font-size:12px;">' + gh + '</td>' +
+        '<td class="ji-cell-th" style="font-size:12px;">' + gt + '</td></tr>' +
+        '</tbody></table>' +
+        '<p style="margin:8px 0 0 0;font-size:9px;color:#334155;">* Kolom <strong>Hadir (H)</strong> dan <strong>Tidak Hadir (TH/S/I)</strong> sudah mencakup akumulasi back-up siswa masing-masing guru pada bulan berjalan. Warna tiap guru pada ringkasan ini sesuai dengan warna kelompok siswa pada halaman detail.</p>' +
+        ji_buildPrintSignBlock(yr, titleGuru ? 'Guru Kelas Individual' : 'Admin / Koordinator Individual', titleGuru || '( __________________________ )') +
+        '</div>';
+
+      /* HALAMAN 2 dst.: DETAIL DAFTAR HADIR SISWA (1–31) + BACK-UP */
+      var bkHtml = '';
+      if (res.backups.length > 0) {
+        var bRows = res.backups.slice().sort(function(a, b) { return a.tanggal - b.tanggal; }).map(function(b, idx) {
+          var colAsli = orderMap[ji_normC(b.guruAsli)] ? ji_getGuruColor(orderMap[ji_normC(b.guruAsli)]) : null;
+          var colBk = orderMap[ji_normC(b.guruBackup)] ? ji_getGuruColor(orderMap[ji_normC(b.guruBackup)]) : null;
+          var stAsli = colAsli ? 'background-color:' + colAsli.nameBg + ';border-left:3px solid ' + colAsli.accent + ';' : '';
+          var stBk = colBk ? 'background-color:' + colBk.nameBg + ';border-left:3px solid ' + colBk.accent + ';' : '';
+          var stRow = colAsli ? 'background-color:' + colAsli.bg + ';' : '';
+          return '<tr>' +
+            '<td style="' + stRow + '">' + (idx + 1) + '</td>' +
+            '<td style="' + stRow + '">' + b.tanggal + '</td>' +
+            '<td style="' + stRow + '"><strong>' + ji_esc(b.kode) + '</strong></td>' +
+            '<td class="text-left-cell" style="' + stRow + '">' + ji_esc(b.namaSiswa) + '</td>' +
+            '<td class="text-left-cell" style="' + stAsli + '"><strong>' + ji_esc(b.guruAsli) + '</strong></td>' +
+            (titleGuru ? '' : '<td class="text-left-cell" style="' + stBk + '"><strong>' + ji_esc(b.guruBackup) + '</strong></td>') +
+            '<td class="' + ji_getCellClass(b.status) + '">' + ji_esc(b.status) + '</td>' +
+            '</tr>';
+        }).join('');
+        bkHtml = '<h4 style="margin:12px 0 4px 0;font-size:10px;font-weight:bold;color:#0C342C;">RINCIAN BACK-UP SISWA BULAN INI</h4>' +
+          '<table class="ji-print-table"><thead><tr><th>No</th><th>Tgl</th><th>Kode</th><th>Nama Siswa</th><th>Guru Asli</th>' + (titleGuru ? '' : '<th>Guru Pengganti</th>') + '<th>Status</th></tr></thead><tbody>' + bRows + '</tbody></table>';
+      }
+
+      var colspan = titleGuru ? 35 : 36;
+      var detailHtml =
+        '<div class="ji-print-page-break">' +
+        '<div style="text-align:center;border-bottom:2px solid #0C342C;padding-bottom:6px;margin-bottom:8px;">' +
+        '<h2 style="margin:0;font-size:15px;font-weight:bold;color:#0C342C;">SKH MELATI CERIA PALANGKA RAYA</h2>' +
+        '<h3 style="margin:3px 0 0 0;font-size:12px;font-weight:bold;">DETAIL DAFTAR HADIR SISWA KELAS INDIVIDUAL</h3>' +
+        '<p style="margin:2px 0 0 0;font-size:10px;">Bulan: <strong>' + ji_esc(res.bulanAktif) + '</strong> | ' + ji_esc(titleGuru ? 'Guru: ' + titleGuru : 'Seluruh Guru & Siswa') + '</p></div>' +
+        '<table class="ji-print-table"><thead><tr><th rowspan="2">No</th>' + (titleGuru ? '' : '<th rowspan="2">Guru</th>') + '<th rowspan="2">Kode</th><th rowspan="2">Nama Siswa</th><th rowspan="2">Kelas</th><th colspan="31">Tanggal</th><th colspan="2">Total</th></tr><tr>' + thDays + '<th>H</th><th>TH</th></tr></thead><tbody>' +
+        detailRows + '<tr style="background:#f8fafc;font-weight:bold;"><td colspan="' + colspan + '" style="text-align:right;padding-right:8px;">TOTAL KESELURUHAN (TERMASUK BACK-UP)</td><td class="ji-cell-h">' + gh + '</td><td class="ji-cell-th">' + gt + '</td></tr></tbody></table>' +
+        bkHtml +
+        ji_buildPrintSignBlock(yr, 'Guru Kelas Individual', titleGuru || '( __________________________ )') +
+        '</div>';
+
+      area.innerHTML = summaryHtml + detailHtml;
+      window.print();
+    }
+
+    function ji_printGuruRekap() {
+      if (!jiState.detail) return;
+      var target = jiState.detail.nama;
+      ji_apiCall('ji_getPrintData', [jiState.token, target])
+        .then(function(res) { ji_renderPrint(res, target); })
+        .catch(function(e) { ji_showToast(e.message, true); });
+    }
+
+    function ji_printAllRekap() {
+      ji_apiCall('ji_getPrintData', [jiState.token, ''])
+        .then(function(res) { ji_renderPrint(res, ''); })
+        .catch(function(e) { ji_showToast(e.message, true); });
+    }
+
+    ['lg-password', 'lg-password-confirm'].forEach(function(id) {
+      document.getElementById(id).addEventListener('keydown', function(ev) {
+        if (ev.key === 'Enter') ji_submitLoginModal();
+      });
+    });
+
+    ji_loadPublic();
+  </script>
+</body>
+</html>

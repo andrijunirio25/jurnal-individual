@@ -2,11 +2,11 @@
   "id": "/jurnal-individual/",
   "name": "Jurnal Individual - SKH Melati Ceria",
   "short_name": "Jurnal SKH",
-  "description": "Aplikasi Jurnal Individual dan Absensi Siswa SKH Melati Ceria Palangka Raya",
+  "description": "Aplikasi Jurnal Individual SKH Melati Ceria Palangka Raya",
   "start_url": "/jurnal-individual/",
   "scope": "/jurnal-individual/",
   "display": "standalone",
-  "background_color": "#FFFDEE",
+  "background_color": "#0C342C",
   "theme_color": "#076653",
   "icons": [
     {
@@ -14,24 +14,6 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
